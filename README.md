@@ -1,10 +1,10 @@
 # Signalward
 
-Signalward is a web page and topic change monitoring dashboard built with **FastAPI**, **SQLite (WAL mode)**, **APScheduler**, and **You.com** Search, Contents, and Research APIs. It includes a built-in **Mock Mode** so you can run, test, and simulate change detection locally without an API key.
+Signalward is a web page and topic change monitoring dashboard built with **FastAPI**, **SQLite (WAL mode)**, **APScheduler**, and **Tavily** search and extraction APIs. It includes a built-in **Mock Mode** so you can run, test, and simulate change detection locally without an API key.
 
 ## Features
 
-- **URL & Topic Monitors**: Track exact page URLs or discover top pages for a topic via You.com Search.
+- **URL & Topic Monitors**: Track exact page URLs or discover top pages for a topic via Tavily Search.
 - **Noise-Reduced Snapshots**: Normalizes fetched Markdown (stripping volatile timestamps, cookie/newsletter boilerplate, and extra blank lines) and hashes snapshots with SHA-256.
 - **Unified Diff & Severity Triage**: Detects content changes, generates unified diffs, and filters alerts using Tier-2 keyword relevance scoring.
 - **Dashboard & Alert Feed**: Web UI to create, pause/resume, delete, check, and simulate monitors, inspect color-coded diffs, and track unread alerts.
@@ -36,7 +36,7 @@ signalward/
 │   ├── change_detector.py   # Unified diff & similarity comparison
 │   ├── relevance_service.py # Tier-2 keyword filter & Tier-3 research triage
 │   ├── notification_service.py # Alert persistence & webhook dispatch
-│   └── you_*.py             # You.com Search, Contents, and Research API clients
+│   └── tavily_client.py     # Tavily Search, Extract, and research-style responses
 ├── static/                  # CSS, JS modules, and SVG logo
 ├── templates/
 │   └── index.html           # Dashboard UI
@@ -72,7 +72,7 @@ cp .env.example .env
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `YDC_API_KEY` | *(empty)* | You.com API key (required when `MOCK_MODE=false`) |
+| `TAVILY_API_KEY` | *(empty)* | Tavily API key (required when `MOCK_MODE=false`) |
 | `MOCK_MODE` | `true` | When `true` (or when no valid API key is set), returns deterministic mock data without network calls |
 | `DB_PATH` | `signalward.db` | Path to the SQLite database file |
 | `PORT` | `8000` | Server port |

@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from .you_research import YouResearchClient
+from .tavily_client import TavilyClient
 
 
 class RelevanceService:
-    """Tier-2 local noise filter + Tier-3 You.com Research triage."""
+    """Tier-2 local noise filter + Tier-3 Tavily triage."""
 
-    def __init__(self, research_client: YouResearchClient | None = None):
-        self.research_client = research_client or YouResearchClient()
+    def __init__(self, research_client: TavilyClient | None = None):
+        self.research_client = research_client or TavilyClient()
 
     # Tier-2: local noise filter
     def tier2_filter(
@@ -40,6 +40,6 @@ class RelevanceService:
             "score": round(min(score, 1.0), 2),
         }
 
-    # Tier-3: You.com Research triage
+    # Tier-3: Tavily research triage
     async def tier3_triage(self, query: str) -> dict[str, Any]:
         return await self.research_client.research(query, lite=True)

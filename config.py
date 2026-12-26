@@ -17,8 +17,8 @@ except ImportError:  # pragma: no cover
 @lru_cache(maxsize=1)
 def get_settings() -> dict:
     """Load application settings from environment / .env file."""
-    raw_key = os.getenv("YDC_API_KEY", "").strip()
-    api_key = "" if raw_key in ("", "your_you_api_key_here") else raw_key
+    raw_key = os.getenv("TAVILY_API_KEY", "").strip()
+    api_key = "" if raw_key in ("", "your_tavily_api_key_here") else raw_key
 
     mock_env = os.getenv("MOCK_MODE")
     if mock_env is None:
@@ -34,7 +34,7 @@ def get_settings() -> dict:
 
     return {
         "APP_NAME": "Signalward",
-        "YDC_API_KEY": api_key,
+        "TAVILY_API_KEY": api_key,
         "MOCK_MODE": mock_mode,
         "DB_PATH": db_path,
         "PORT": int(os.getenv("PORT", "8000")),

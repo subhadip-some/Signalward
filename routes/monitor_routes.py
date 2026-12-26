@@ -19,9 +19,7 @@ from services.discovery_service import DiscoveryService
 from services.notification_service import NotificationService
 from services.pipeline_service import PipelineService
 from services.relevance_service import RelevanceService
-from services.you_contents import YouContentsClient
-from services.you_research import YouResearchClient
-from services.you_search import YouSearchClient
+from services.tavily_client import TavilyClient
 from utils.hashing import sha256_hash
 
 router = APIRouter()
@@ -34,16 +32,14 @@ def _conn():
 
 def _pipeline(conn):
     settings = get_settings()
-    api_key = settings.get("YDC_API_KEY") or None
+    api_key = settings.get("TAVILY_API_KEY") or None
     mock_mode = settings.get("MOCK_MODE", True)
-    search_client = YouSearchClient(api_key=api_key, mock_mode=mock_mode)
-    contents_client = YouContentsClient(api_key=api_key, mock_mode=mock_mode)
-    research_client = YouResearchClient(api_key=api_key, mock_mode=mock_mode)
+    tavily = TavilyClient(api_key=api_key, mock_mode=mock_mode)
     return PipelineService(
-        discovery=DiscoveryService(search_client=search_client),
-        content=ContentService(contents_client=contents_client),
+        discovery=DiscoveryService(search_client=tavily),
+        content=ContentService(contents_client=tavily),
         detector=ChangeDetector(),
-        relevance=RelevanceService(research_client=research_client),
+        relevance=RelevanceService(research_client=tavily),
         notification=NotificationService(
             alert_repo=AlertRepo(conn), webhook_url=settings.get("WEBHOOK_URL") or ""
         ),

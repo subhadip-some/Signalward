@@ -3,14 +3,14 @@ from __future__ import annotations
 from typing import Any
 
 from utils.url_utils import canonicalize_url
-from .you_search import YouSearchClient
+from .tavily_client import TavilyClient
 
 
 class DiscoveryService:
     """Resolves URLs for 'url' vs 'topic' monitors and de-duplicates candidates."""
 
-    def __init__(self, search_client: YouSearchClient | None = None):
-        self.search_client = search_client or YouSearchClient()
+    def __init__(self, search_client: TavilyClient | None = None):
+        self.search_client = search_client or TavilyClient()
 
     async def resolve_url(self, target: str) -> str:
         """Return a canonical URL for a monitor target.
